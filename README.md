@@ -3,7 +3,7 @@
 Download the latest release of the CommUnity app here:
 
 👉 [Download APK from Releases](https://github.com/MohamedThanish/CommUnity-Embracing-Civic-Sense/releases/latest)
-# comunity-Embracing Civiv Sense
+# comunity-Embracing Civic Sense
 
 A  Flutter project.
 
