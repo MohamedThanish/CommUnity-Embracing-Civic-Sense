@@ -175,12 +175,18 @@ class _UserDashboardState extends State<UserDashboard> {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            // This tells OpenStreetMap who is making the request so they don't block you
+            userAgentPackageName: 'com.thanish.community',
           ),
           MarkerLayer(
             markers: [
               Marker(
                 point: userLocation,
-                child: const Icon(Icons.location_on, size: 45),
+                child: const Icon(
+                  Icons.location_on,
+                  size: 45,
+                  color: Colors.red,
+                ),
               ),
             ],
           ),

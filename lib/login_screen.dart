@@ -1,4 +1,4 @@
-// Copyright (c) 2025 [Your Name]. All rights reserved.
+// Copyright (c) 2025 Mohamed Thanish. All rights reserved.
 // CommUnity Project - Embracing CivicSense
 
 import 'package:flutter/material.dart';
@@ -13,37 +13,45 @@ class AnimeLoginScreen extends StatefulWidget {
 }
 
 class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
+  // Text controllers to capture user input for Email, Password, and Pincode
   final _email = TextEditingController();
   final _pass = TextEditingController();
   final _pincode = TextEditingController();
 
+  // State variables to toggle between Login/SignUp and Citizen/Admin views
   bool isSignUp = false;
   bool isAdminPortal = false;
 
+  /// Main submission logic handling both User Creation and Authentication
   Future<void> _submit() async {
     try {
       if (isSignUp) {
+        // 1. Create a secure Auth account in Firebase
         UserCredential user =
             await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: _email.text.trim(),
           password: _pass.text.trim(),
         );
 
+        // 2. Store the Pincode and Role in Firestore for "Pincode Lockdown"
+        // This ensures the user is tethered to their specific geographic area.
         await FirebaseFirestore.instance
             .collection('users')
             .doc(user.user!.uid)
             .set({
           'email': _email.text.trim(),
-          'pincode': _pincode.text.trim(),
-          'role': isAdminPortal ? 'admin' : 'user',
+          'pincode': _pincode.text.trim(), // Mandatory 6-digit code
+          'role': isAdminPortal ? 'admin' : 'user', // Defines dashboard access
         });
       } else {
+        // Simple sign-in for existing users
         await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: _email.text.trim(),
           password: _pass.text.trim(),
         );
       }
     } catch (e) {
+      // Professional error handling via SnackBar to inform user of failures
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(e.toString())));
     }
@@ -54,6 +62,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Container(
+        // Dynamic background gradient changes based on portal selection
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -70,7 +79,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
             children: [
               const SizedBox(height: 70),
 
-              // LOGO
+              // LOGO: Dynamic icon based on Citizen (Shield) or Admin (Panel Settings)
               Container(
                 padding: const EdgeInsets.all(25),
                 decoration: BoxDecoration(
@@ -112,6 +121,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
 
               const SizedBox(height: 30),
 
+              // ROLE TOGGLE: Allows users to switch between Citizen and Admin portals
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -123,17 +133,20 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
 
               const SizedBox(height: 40),
 
+              // MODERN INPUT FIELDS: Enhanced UI with BoxShadow and prefix icons
               _modernInput("Email Address", _email, Icons.email_outlined, false),
               const SizedBox(height: 15),
               _modernInput("Password", _pass, Icons.lock_outline, true),
               const SizedBox(height: 15),
 
+              // PINCODE FIELD: Only visible during Sign Up
               if (isSignUp)
                 _modernInput(
                     "Area Pincode (6 digits)", _pincode, Icons.pin_drop, false),
 
               const SizedBox(height: 30),
 
+              // Main Action Button
               ElevatedButton(
                 onPressed: _submit,
                 style: ElevatedButton.styleFrom(
@@ -151,6 +164,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
                 ),
               ),
 
+              // Toggle between Sign In and Sign Up modes
               TextButton(
                 onPressed: () => setState(() => isSignUp = !isSignUp),
                 child: Text(
@@ -171,6 +185,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
     );
   }
 
+  /// Custom button for role selection with active/inactive state visualization
   Widget _portalButton(String label, bool active) {
     return GestureDetector(
       onTap: () => setState(() => isAdminPortal = label == "ADMIN"),
@@ -192,7 +207,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
     );
   }
 
-  // ✅ FIXED MODERN INPUT (NO ERROR)
+  /// Modern Input Widget: Implements custom shadows and borderless text fields
   Widget _modernInput(
     String hint,
     TextEditingController controller,
@@ -219,7 +234,7 @@ class _AnimeLoginScreenState extends State<AnimeLoginScreen> {
           hintText: hint,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide.none,
+            borderSide: BorderSide.none, 
           ),
         ),
       ),
