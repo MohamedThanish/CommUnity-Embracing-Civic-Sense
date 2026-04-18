@@ -1,7 +1,6 @@
 // Copyright (c) 2025 [Your Name]. All rights reserved.
 // CommUnity Project - Embracing CivicSense
 
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -142,7 +141,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
             children: [
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.example.comunitywdatabase',
+                // CHANGE THIS: Remove 'com.example' and use your project name
+                userAgentPackageName: 'com.thanish.community.grievance.admin',
               ),
               MarkerLayer(markers: markers),
             ],
@@ -352,13 +352,10 @@ class AdminReportFeed extends StatelessWidget {
                     ),
                   ],
                 ),
-              );
-            },
+              
           );
         },
       ),
     );
   }
 }
-
-
